@@ -1,0 +1,115 @@
+---
+import projects from '../data/projects.json';
+import links from '../data/links.json';
+import { copy, type Lang } from '../data/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = copy[lang];
+const base = lang === 'ru' ? '/ru/' : '/';
+const certsHref = lang === 'ru' ? '/ru/certs/' : '/certs/';
+const linksHref = lang === 'ru' ? '/ru/links/' : '/links/';
+const otherHref = lang === 'ru' ? '/' : '/ru/';
+const otherLang = lang === 'ru' ? 'en' : 'ru';
+const shortlinks = links.filter((l) => l.showInShortlinks);
+---
+
+<div class="palette-backdrop" id="cmd-palette" hidden role="dialog" aria-modal="true" aria-labelledby="cmd-input">
+  <div class="palette-dialog">
+    <div class="palette-head">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search" /></svg>
+      <input
+        id="cmd-input"
+        type="search"
+        class="palette-input"
+        placeholder={t.palette.placeholder}
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <button type="button" class="palette-esc" data-close-palette>{t.palette.close}</button>
+    </div>
+
+    <div class="palette-body" id="cmd-list" role="listbox">
+      <div class="palette-group" data-group="nav">
+        <p class="palette-group-title">{t.palette.groups.nav}</p>
+        <a class="palette-item" href={`${base}#about`} data-cmd-item data-keywords="about обо мне">
+          <span>{t.nav.about}</span><kbd>#about</kbd>
+        </a>
+        <a class="palette-item" href={`${base}#projects`} data-cmd-item data-keywords="projects проекты">
+          <span>{t.nav.projects}</span><kbd>#projects</kbd>
+        </a>
+        <a class="palette-item" href={`${base}#skills`} data-cmd-item data-keywords="skills навыки">
+          <span>{t.nav.skills}</span><kbd>#skills</kbd>
+        </a>
+        <a class="palette-item" href={certsHref} data-cmd-item data-keywords="certs certificates сертификаты stardance">
+          <span>{t.nav.certs}</span><kbd>{certsHref}</kbd>
+        </a>
+        <a class="palette-item" href={linksHref} data-cmd-item data-keywords="links shortlinks короткие ссылки egrai.ch">
+          <span>{t.nav.links}</span><kbd>{linksHref}</kbd>
+        </a>
+        <a class="palette-item" href={`${base}#contact`} data-cmd-item data-keywords="contact контакты">
+          <span>{t.nav.contact}</span><kbd>#contact</kbd>
+        </a>
+      </div>
+
+      <div class="palette-group" data-group="projects">
+        <p class="palette-group-title">{t.palette.groups.projects}</p>
+        {projects.map((p) => (
+          <a
+            class="palette-item"
+            href={p.links.github}
+            target="_blank"
+            rel="noopener"
+            data-cmd-item
+            data-keywords={`${p[lang].title} ${p.tags.join(' ')} ${p.category}`}
+          >
+            <span>{p[lang].title}</span>
+            <kbd>{p.tags.slice(0, 2).join(' · ')}</kbd>
+          </a>
+        ))}
+      </div>
+
+      <div class="palette-group" data-group="links">
+        <p class="palette-group-title">{t.palette.groups.links}</p>
+        {shortlinks.map((l) => (
+          <button
+            type="button"
+            class="palette-item"
+            data-cmd-item
+            data-copy-url={`https://egrai.ch/${l.slug}`}
+            data-keywords={`${l.slug} ${l.aliases.join(' ')} ${l.label[lang]} egrai.ch/${l.slug}`}
+          >
+            <span>{l.label[lang]}</span>
+            <kbd>egrai.ch/{l.slug}</kbd>
+          </button>
+        ))}
+      </div>
+
+      <div class="palette-group" data-group="settings">
+        <p class="palette-group-title">{t.palette.groups.settings}</p>
+        <a class="palette-item" href={otherHref} data-lang={otherLang} data-cmd-item data-keywords="language язык en ru">
+          <span>{t.nav.langSwitchTitle}</span><kbd>{t.nav.langSwitch}</kbd>
+        </a>
+        {(['auto', 'high', 'medium', 'low'] as const).map((mode) => (
+          <button
+            type="button"
+            class="palette-item"
+            data-cmd-item
+            data-set-tier={mode}
+            data-keywords={`tier performance graphics mode производительность графика ${mode}`}
+          >
+            <span>{t.palette.tierLabel} {t.palette.tiers[mode]}</span>
+            <kbd data-tier-badge={mode}>tier</kbd>
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div class="palette-foot">
+      <span>{t.palette.hint}</span>
+    </div>
+  </div>
+</div>

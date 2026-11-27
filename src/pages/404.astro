@@ -1,31 +1,19 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>404 — egraich.dev</title>
-  <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#0b0d13">
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
 
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.jpg">
-
-  <link rel="stylesheet" href="/style.css">
-  <script>document.documentElement.classList.add('js');</script>
-</head>
-<body>
-  <div class="bg-wrap" aria-hidden="true">
-    <div class="aurora"><i></i><i></i><i></i></div>
-    <canvas id="bg"></canvas>
-  </div>
-  <div class="bg-grid" aria-hidden="true"></div>
-
-  <header class="site-header">
-    <a class="logo" href="/">egraich<span class="logo-dot">.dev</span></a>
-  </header>
-
-  <main class="nf-hero">
+<BaseLayout
+  lang="en"
+  title="404 — egraich.dev"
+  description="Signal not found on egraich.dev"
+  canonicalPath="/404.html"
+  enPath="/"
+  ruPath="/ru/"
+  minimalHeader={true}
+  hideFooter={true}
+  noindex={true}
+>
+  <section class="nf-hero">
     <div class="nf-stage" aria-hidden="true">
       <span class="nf-ring"></span>
       <span class="nf-ring r2"></span>
@@ -40,17 +28,13 @@
       <a class="btn btn-ghost" href="/#projects" data-i18n="nf-projects">View projects</a>
     </div>
     <a class="nf-cat" href="/cat" data-i18n="nf-cat">psst&hellip; or go pet the cat</a>
-  </main>
+  </section>
 
-  <div class="cursor-ring" aria-hidden="true"></div>
-  <div class="cursor-dot" aria-hidden="true"></div>
-
-  <script>
-    // fill in the missing path, then swap to Russian for RU visitors —
-    // must run before main.js so the decode animation captures the final text
+  <script is:inline>
     (function () {
       try {
-        document.getElementById('nf-path-code').textContent = location.pathname || '/';
+        var codeEl = document.getElementById('nf-path-code');
+        if (codeEl) codeEl.textContent = location.pathname || '/';
         var lang = null;
         try { lang = localStorage.getItem('lang'); } catch (e) {}
         if (!lang && /^ru\b/i.test(navigator.language || '')) lang = 'ru';
@@ -68,9 +52,7 @@
           var el = document.querySelector('[data-i18n="' + k + '"]');
           if (el) el.textContent = t[k];
         }
-      } catch (e) { /* stay EN */ }
+      } catch (e) {}
     })();
   </script>
-  <script src="/main.js" defer></script>
-</body>
-</html>
+</BaseLayout>

@@ -1,0 +1,120 @@
+---
+import projects from '../data/projects.json';
+import { copy, type Lang } from '../data/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = copy[lang];
+const allTags = Array.from(new Set(projects.flatMap((p) => p.tags)));
+const categories = Object.keys(t.projects.categories) as Array<keyof typeof t.projects.categories>;
+---
+
+<section id="projects" class="section" aria-labelledby="projects-heading">
+  <h2 id="projects-heading" class="section-title reveal" data-decode><span class="num">02</span>{t.projects.title}</h2>
+  <p class="section-sub reveal">{t.projects.sub}</p>
+
+  <div class="projects-toolbar reveal" data-projects-toolbar>
+    <div class="filter-tabs" role="tablist" aria-label={lang === 'ru' ? 'Категории проектов' : 'Project categories'}>
+      <button type="button" class="filter-tab active" data-cat="all" role="tab" aria-selected="true">
+        {t.projects.allCategories}
+      </button>
+      {categories.map((cat) => (
+        <button type="button" class="filter-tab" data-cat={cat} role="tab" aria-selected="false">
+          {t.projects.categories[cat]}
+        </button>
+      ))}
+    </div>
+
+    <div class="sort-wrap">
+      <label for="project-sort" class="sort-label">{t.projects.sortLabel}</label>
+      <select id="project-sort" class="sort-select" data-project-sort>
+        <option value="featured">{t.projects.sortOptions.featured}</option>
+        <option value="newest">{t.projects.sortOptions.newest}</option>
+        <option value="stars">{t.projects.sortOptions.stars}</option>
+        <option value="alpha">{t.projects.sortOptions.alpha}</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="tag-filter-row reveal" aria-label={lang === 'ru' ? 'Фильтр по тегам' : 'Filter by tag'}>
+    {allTags.map((tag) => (
+      <button type="button" class="tag-pill" data-tag-filter={tag} aria-pressed="false">
+        #{tag}
+      </button>
+    ))}
+    <button type="button" class="tag-reset" data-filter-reset hidden>{t.projects.resetFilters}</button>
+  </div>
+
+  <div class="projects-grid" data-projects-grid>
+    {projects.map((p, idx) => {
+      const loc = p[lang];
+      const delayClass = idx % 3 === 1 ? 'd1' : idx % 3 === 2 ? 'd2' : '';
+      return (
+        <article
+          class={`card project-card tilt reveal ${delayClass}`}
+          data-project-card
+          data-id={p.id}
+          data-slug={p.slug}
+          data-repo={p.repo}
+          data-cat={p.category}
+          data-tags={p.tags.join('|')}
+          data-date={p.date}
+          data-order={p.order}
+          data-featured={p.featured ? '1' : '0'}
+          data-title={loc.title}
+          data-stars="0"
+        >
+          {p.featured && <span class="project-featured">{t.projects.featuredBadge}</span>}
+          <div class="tilt-inner">
+            <div class="project-head">
+              <div class="project-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><use href={`#i-${p.icon}`} /></svg>
+              </div>
+              <span class="project-stars" data-repo-stars={p.repo} hidden>
+                &#9733; <span data-star-count>0</span>
+              </span>
+            </div>
+
+            <h3 class="project-title">
+              <a href={p.links.github} target="_blank" rel="noopener">{loc.title}</a>
+            </h3>
+
+            <p class="project-desc">{loc.summary}</p>
+
+            <div class="chip-row">
+              {p.tags.map((tag) => (
+                <button type="button" class="chip chip-btn" data-chip-tag={tag}>{tag}</button>
+              ))}
+            </div>
+
+            <div class="project-links">
+              <a class="project-link" href={p.links.github} target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-github" /></svg>
+                {t.projects.githubBtn}
+              </a>
+              {p.links.paper && (
+                <a class="project-link" href={p.links.paper} target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-file" /></svg>
+                  {t.projects.paperBtn}
+                </a>
+              )}
+              <button
+                type="button"
+                class="project-link project-link-btn"
+                data-open-project={p.id}
+              >
+                {t.projects.detailsBtn} &rarr;
+              </button>
+            </div>
+          </div>
+          <div class="tilt-glare" aria-hidden="true"></div>
+        </article>
+      );
+    })}
+  </div>
+
+  <p class="projects-empty" data-projects-empty hidden>{t.projects.empty}</p>
+</section>

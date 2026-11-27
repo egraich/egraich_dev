@@ -1,0 +1,134 @@
+---
+import Icons from '../components/Icons.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import CommandPalette from '../components/CommandPalette.astro';
+import { copy, type Lang } from '../data/i18n';
+import '../styles/global.css';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  keywords?: string;
+  canonicalPath: string;
+  enPath: string;
+  ruPath: string;
+  isHome?: boolean;
+  minimalHeader?: boolean;
+  hideFooter?: boolean;
+  noindex?: boolean;
+  ogType?: string;
+  jsonLd?: Record<string, unknown>;
+  mdAlternate?: string;
+  autoRedirectRuPath?: string;
+}
+
+const {
+  lang,
+  title,
+  description,
+  keywords,
+  canonicalPath,
+  enPath,
+  ruPath,
+  isHome = false,
+  minimalHeader = false,
+  hideFooter = false,
+  noindex = false,
+  ogType = 'website',
+  jsonLd,
+  mdAlternate,
+  autoRedirectRuPath
+} = Astro.props;
+
+const SITE = 'https://egraich.dev';
+const t = copy[lang];
+const canonicalUrl = `${SITE}${canonicalPath}`;
+const enUrl = `${SITE}${enPath}`;
+const ruUrl = `${SITE}${ruPath}`;
+const switchHref = lang === 'ru' ? enPath : ruPath;
+---
+
+<!DOCTYPE html>
+<html lang={lang}>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  {keywords && <meta name="keywords" content={keywords} />}
+  <meta name="author" content="egraich (Heorhi Babchuk)" />
+  <meta name="theme-color" content="#0b0d13" />
+  {noindex && <meta name="robots" content="noindex" />}
+
+  <link rel="canonical" href={canonicalUrl} />
+  <link rel="alternate" hreflang="en" href={enUrl} />
+  <link rel="alternate" hreflang="ru" href={ruUrl} />
+  <link rel="alternate" hreflang="x-default" href={enUrl} />
+  {mdAlternate && <link rel="alternate" type="text/markdown" href={`${SITE}${mdAlternate}`} title="Markdown version for LLMs" />}
+
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.jpg" />
+
+  <meta property="og:site_name" content="egraich.dev" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content={`${SITE}/preview.jpg`} />
+  <meta property="og:image:alt" content="egraich.dev portfolio preview" />
+  <meta property="og:url" content={canonicalUrl} />
+  <meta property="og:type" content={ogType} />
+  <meta property="og:locale" content={lang === 'ru' ? 'ru_RU' : 'en_US'} />
+  <meta property="og:locale:alternate" content={lang === 'ru' ? 'en_US' : 'ru_RU'} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={`${SITE}/preview.jpg`} />
+
+  {isHome && <link rel="preload" as="image" href="/favicon-192.png" />}
+  {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+
+  <script is:inline define:vars={{ autoRedirectRuPath }}>
+    (function () {
+      document.documentElement.classList.add('js');
+      if (autoRedirectRuPath) {
+        try {
+          if (!localStorage.getItem('lang') && /^ru\b/i.test(navigator.language || '')) {
+            location.replace(autoRedirectRuPath);
+          }
+        } catch (e) {}
+      }
+    })();
+  </script>
+</head>
+<body data-copied-prefix={t.contact.copiedToast}>
+  <a class="skip-link" href="#main-content">{t.skipToMain}</a>
+  <Icons />
+
+  <div class="bg-wrap" aria-hidden="true">
+    <div class="aurora"><i></i><i></i><i></i></div>
+    <canvas id="bg"></canvas>
+  </div>
+  <div class="bg-grid" aria-hidden="true"></div>
+  {!minimalHeader && <div class="scroll-progress" aria-hidden="true"></div>}
+
+  <Header lang={lang} isHome={isHome} switchHref={switchHref} minimal={minimalHeader} />
+
+  <main id="main-content">
+    <slot />
+  </main>
+
+  {!hideFooter && <Footer lang={lang} />}
+  {!minimalHeader && <CommandPalette lang={lang} />}
+
+  <div class="copy-toast" id="copy-toast" role="status" aria-live="polite"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+
+  <script>
+    import '../scripts/main.ts';
+  </script>
+</body>
+</html>

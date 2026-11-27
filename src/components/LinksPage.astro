@@ -1,0 +1,100 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import links from '../data/links.json';
+import { copy, type Lang } from '../data/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = copy[lang];
+const visibleLinks = links.filter((l) => l.showInShortlinks);
+const groups = Object.keys(t.linksPage.groups) as Array<keyof typeof t.linksPage.groups>;
+---
+
+<BaseLayout
+  lang={lang}
+  title={t.linksTitle}
+  description={t.linksDesc}
+  canonicalPath={lang === 'ru' ? '/ru/links/' : '/links/'}
+  enPath="/links/"
+  ruPath="/ru/links/"
+  mdAlternate="/links.md"
+  autoRedirectRuPath={lang === 'en' ? '/ru/links/' : undefined}
+>
+  <section class="page-hero">
+    <p class="page-kicker">{t.linksPage.kicker}</p>
+    <h1 class="page-title" data-decode>{t.linksPage.title}</h1>
+    <p class="page-sub">{t.linksPage.sub}</p>
+  </section>
+
+  <section class="section">
+    <div class="links-toolbar reveal">
+      <div class="links-search-wrap">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search" /></svg>
+        <input
+          type="search"
+          class="links-search"
+          placeholder={t.linksPage.searchPlaceholder}
+          data-links-search
+          aria-label={t.linksPage.searchPlaceholder}
+        />
+      </div>
+
+      <div class="filter-tabs" role="tablist" aria-label={lang === 'ru' ? 'Группы ссылок' : 'Link groups'}>
+        <button type="button" class="filter-tab active" data-link-group="all" role="tab" aria-selected="true">
+          {t.linksPage.allGroups}
+        </button>
+        {groups.map((grp) => (
+          <button type="button" class="filter-tab" data-link-group={grp} role="tab" aria-selected="false">
+            {t.linksPage.groups[grp]}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div class="links-directory" data-links-grid>
+      {visibleLinks.map((item) => (
+        <article
+          class="card link-card reveal"
+          data-link-card
+          data-group={item.group}
+          data-search={`${item.slug} ${item.aliases.join(' ')} ${item.label[lang]} ${item.desc[lang]} ${item.target}`.toLowerCase()}
+        >
+          <div class="link-card-top">
+            <code class="shortlink-code">egrai.ch/{item.slug}</code>
+            {item.aliases.length > 0 && (
+              <span class="link-aliases">
+                {item.aliases.slice(0, 2).map((a) => `/${a}`).join(' ')}
+              </span>
+            )}
+          </div>
+          <h2 class="link-card-title">{item.label[lang]}</h2>
+          <p class="link-card-desc">{item.desc[lang]}</p>
+          <div class="link-card-actions">
+            <button
+              type="button"
+              class="btn btn-primary btn-sm"
+              data-copy-url={`https://egrai.ch/${item.slug}`}
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-copy" /></svg>
+              {t.linksPage.copyShort}
+            </button>
+            <a
+              class="btn btn-ghost btn-sm"
+              href={`/${item.slug}`}
+              target="_blank"
+              rel={item.nofollow ? 'noopener nofollow' : 'noopener'}
+            >
+              {t.linksPage.openTarget}
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-external" /></svg>
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <p class="projects-empty" data-links-empty hidden>{t.linksPage.empty}</p>
+  </section>
+</BaseLayout>

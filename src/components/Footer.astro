@@ -1,0 +1,26 @@
+---
+import { copy, type Lang } from '../data/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = copy[lang];
+const certsHref = lang === 'ru' ? '/ru/certs/' : '/certs/';
+const linksHref = lang === 'ru' ? '/ru/links/' : '/links/';
+---
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="footer-copy">&copy; <span id="year">2026</span> egraich</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href={certsHref}>{t.footer.certsLabel}</a>
+      <span aria-hidden="true">&middot;</span>
+      <a href={linksHref}>{t.footer.linksLabel}</a>
+      <span aria-hidden="true">&middot;</span>
+      <a href="/llms.txt">{t.footer.llmsLabel}</a>
+    </nav>
+    <p class="footer-status"><span class="pulse" aria-hidden="true"></span>{t.footer.status}</p>
+  </div>
+</footer>

@@ -1,0 +1,85 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import certs from '../data/certs.json';
+import { copy, type Lang } from '../data/i18n';
+import { buildCertsJsonLd } from '../utils/seo';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = copy[lang];
+const jsonLd = buildCertsJsonLd(lang);
+---
+
+<BaseLayout
+  lang={lang}
+  title={t.certsTitle}
+  description={t.certsDesc}
+  canonicalPath={lang === 'ru' ? '/ru/certs/' : '/certs/'}
+  enPath="/certs/"
+  ruPath="/ru/certs/"
+  jsonLd={jsonLd}
+  mdAlternate="/certs.md"
+  autoRedirectRuPath={lang === 'en' ? '/ru/certs/' : undefined}
+>
+  <section class="page-hero">
+    <p class="page-kicker">{t.certs.kicker}</p>
+    <h1 class="page-title" data-decode>{t.certs.title}</h1>
+    <p class="page-sub">{t.certs.sub}</p>
+  </section>
+
+  <section class="section">
+    <div class="certs-grid">
+      {certs.map((c) => {
+        const loc = c[lang];
+        return (
+          <article class="card cert-card tilt reveal">
+            <div class="tilt-inner">
+              <div class="cert-die">
+                <span class="pulse cert-led" aria-hidden="true"></span>
+                <span class="cert-pin1" aria-hidden="true"></span>
+                <span class="cert-part">{c.part}</span>
+                <h2 class="cert-name">{loc.name}</h2>
+                <span class="cert-date">{loc.meta}</span>
+              </div>
+              <p class="cert-desc">{loc.desc}</p>
+              <div class="chip-row">
+                {c.tags.map((tag) => (
+                  <span class="chip">{tag}</span>
+                ))}
+              </div>
+              <div class="cert-links">
+                <a class="project-link" href={c.verifyUrl} target="_blank" rel="noopener">
+                  {t.certs.verifyBtn}
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-external" /></svg>
+                </a>
+                {c.pdfUrl && (
+                  <a class="project-link" href={c.pdfUrl} target="_blank" rel="noopener">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-file" /></svg>
+                    {t.certs.pdfBtn}
+                  </a>
+                )}
+              </div>
+            </div>
+            <div class="tilt-glare" aria-hidden="true"></div>
+          </article>
+        );
+      })}
+
+      <article class="card cert-card cert-socket tilt reveal d1">
+        <div class="tilt-inner">
+          <div class="cert-die cert-die-socket">
+            <span class="cert-pin1" aria-hidden="true"></span>
+            <span class="cert-part">{t.certs.socketPart}</span>
+            <h2 class="cert-name">{t.certs.socketName}</h2>
+            <span class="cert-date">{t.certs.socketMeta}</span>
+          </div>
+          <p class="cert-desc">{t.certs.socketDesc}</p>
+        </div>
+        <div class="tilt-glare" aria-hidden="true"></div>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

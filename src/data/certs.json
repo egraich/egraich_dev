@@ -1,0 +1,22 @@
+[
+  {
+    "id": "stardance-2026",
+    "part": "EG-SD-Y9M4N8",
+    "issued": "2026-07",
+    "hours": 36,
+    "verifyUrl": "https://stardance.hackclub.com/certificate?code=Y9M4N8",
+    "pdfUrl": "/stardancefile",
+    "issuer": "Hack Club, NASA, AMD",
+    "tags": ["Hack Club", "NASA", "AMD", "2026"],
+    "en": {
+      "name": "Hack Club Stardance",
+      "meta": "issued Jul 2026 · 36 h verified",
+      "desc": "Awarded for 30+ hours of verified project work during Hack Club's Summer 2026 challenge, run with NASA and AMD. Hours were logged through daily devlogs and reviewed by staff."
+    },
+    "ru": {
+      "name": "Hack Club Stardance",
+      "meta": "выдан июль 2026 · 36 ч подтверждено",
+      "desc": "Выдан за 30+ часов подтверждённой работы над проектами в летнем челлендже Hack Club 2026 (при участии NASA и AMD). Часы логировались ежедневными девлогами и проверялись командой."
+    }
+  }
+]

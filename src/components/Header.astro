@@ -1,0 +1,64 @@
+---
+import { copy, type Lang } from '../data/i18n';
+
+interface Props {
+  lang: Lang;
+  isHome?: boolean;
+  switchHref: string;
+  minimal?: boolean;
+}
+
+const { lang, isHome = false, switchHref, minimal = false } = Astro.props;
+const t = copy[lang];
+const base = lang === 'ru' ? '/ru/' : '/';
+const anchor = (hash: string) => (isHome ? hash : `${base}${hash}`);
+const certsHref = lang === 'ru' ? '/ru/certs/' : '/certs/';
+const linksHref = lang === 'ru' ? '/ru/links/' : '/links/';
+const otherLang = lang === 'ru' ? 'en' : 'ru';
+---
+
+<header class="site-header" data-header>
+  <a class="logo" href={base}>egraich<span class="logo-dot">.dev</span></a>
+
+  {!minimal && (
+    <>
+      <nav class="site-nav" id="site-nav" aria-label={lang === 'ru' ? 'Основная навигация' : 'Primary navigation'}>
+        <a href={anchor('#about')}>{t.nav.about}</a>
+        <a href={anchor('#projects')}>{t.nav.projects}</a>
+        <a href={anchor('#skills')}>{t.nav.skills}</a>
+        <a href={certsHref}>{t.nav.certs}</a>
+        <a href={linksHref}>{t.nav.links}</a>
+        <a href={anchor('#contact')}>{t.nav.contact}</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="cmd-trigger"
+          data-open-palette
+          title={t.nav.cmdHint}
+          aria-label={t.nav.cmdHint}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search" /></svg>
+          <kbd>Ctrl K</kbd>
+        </button>
+
+        <a class="lang-switch" href={switchHref} data-lang={otherLang} title={t.nav.langSwitchTitle}>
+          {t.nav.langSwitch}
+        </a>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          aria-label={t.nav.menuOpen}
+          data-label-open={t.nav.menuOpen}
+          data-label-close={t.nav.menuClose}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-menu" /></svg>
+        </button>
+      </div>
+    </>
+  )}
+</header>

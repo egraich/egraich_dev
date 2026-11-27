@@ -1,0 +1,57 @@
+---
+import links from '../data/links.json';
+import { copy, type Lang } from '../data/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = copy[lang];
+const linksHref = lang === 'ru' ? '/ru/links/' : '/links/';
+const drawerLinks = links.filter((l) => l.showInShortlinks);
+---
+
+<div class="shortlinks-wrap reveal d2">
+  <button
+    type="button"
+    class="shortlinks-toggle"
+    aria-expanded="false"
+    aria-controls="shortlinks-drawer"
+    data-shortlinks-toggle
+  >
+    <span class="shortlinks-toggle-title">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-copy" /></svg>
+      {t.contact.shortlinksToggle}
+    </span>
+    <span class="shortlinks-chevron" aria-hidden="true">&#9662;</span>
+  </button>
+
+  <div class="shortlinks-drawer" id="shortlinks-drawer" hidden>
+    <p class="shortlinks-desc">{t.contact.shortlinksDesc}</p>
+    <div class="shortlinks-mini-grid">
+      {drawerLinks.map((item) => (
+        <div class="shortlink-row">
+          <div class="shortlink-info">
+            <code class="shortlink-code">egrai.ch/{item.slug}</code>
+            <span class="shortlink-name">{item.label[lang]}</span>
+          </div>
+          <div class="shortlink-btns">
+            <button
+              type="button"
+              class="mini-btn"
+              data-copy-url={`https://egrai.ch/${item.slug}`}
+              aria-label={`${t.contact.copyBtn} https://egrai.ch/${item.slug}`}
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-copy" /></svg>
+              <span>{t.contact.copyBtn}</span>
+            </button>
+          </div>
+        </div>
+      ))}
+    </div>
+    <div class="shortlinks-footer">
+      <a class="project-link" href={linksHref}>{t.contact.allShortlinksBtn}</a>
+    </div>
+  </div>
+</div>

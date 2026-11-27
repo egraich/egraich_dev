@@ -1,0 +1,116 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectShowcase from './ProjectShowcase.astro';
+import ProjectModal from './ProjectModal.astro';
+import ShortlinksDrawer from './ShortlinksDrawer.astro';
+import links from '../data/links.json';
+import { copy, type Lang } from '../data/i18n';
+import { buildHomeJsonLd } from '../utils/seo';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = copy[lang];
+const certsHref = lang === 'ru' ? '/ru/certs/' : '/certs/';
+const socialTiles = links.filter((l) => l.showInSocialGrid && l.icon);
+const jsonLd = buildHomeJsonLd(lang);
+---
+
+<BaseLayout
+  lang={lang}
+  title={t.siteTitle}
+  description={t.homeDesc}
+  keywords={t.homeKeywords}
+  canonicalPath={lang === 'ru' ? '/ru/' : '/'}
+  enPath="/"
+  ruPath="/ru/"
+  isHome={true}
+  jsonLd={jsonLd}
+  mdAlternate={lang === 'ru' ? '/ru/index.md' : '/index.md'}
+  autoRedirectRuPath={lang === 'en' ? '/ru/' : undefined}
+>
+  <section class="hero" id="top">
+    <div class="hero-inner">
+      <img class="hero-avatar" src="/favicon-192.png" alt={t.hero.avatarAlt} width="140" height="140" fetchpriority="high" />
+      <h1 class="hero-name">egraich</h1>
+      <p class="hero-role" data-decode>{t.hero.role}</p>
+      <p class="hero-tag">{t.hero.tag}</p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn btn-primary">{t.hero.ctaProjects}</a>
+        <a href={certsHref} class="btn btn-ghost">{t.hero.ctaCerts}</a>
+        <a href="#contact" class="btn btn-ghost">{t.hero.ctaContact}</a>
+      </div>
+      <div class="hero-status"><span class="pulse" aria-hidden="true"></span>{t.hero.status}</div>
+    </div>
+    <a class="scroll-hint" href="#about" aria-label={t.hero.scrollAria}>&#9662;</a>
+  </section>
+
+  <section id="about" class="section" aria-labelledby="about-heading">
+    <h2 id="about-heading" class="section-title reveal" data-decode><span class="num">01</span>{t.about.title}</h2>
+    <div class="about-grid">
+      <div class="card about-bio reveal">
+        <p>
+          {t.about.p1Before}<strong><span data-age>17</span>{t.about.p1BoldAge}</strong>{t.about.p1Mid}<strong>{t.about.p1BoldHw}</strong>{t.about.p1After}
+        </p>
+        <p>
+          {t.about.p2Before}<strong>{t.about.p2BoldTg}</strong>{t.about.p2After}
+        </p>
+      </div>
+      <div class="card about-stack reveal d1">
+        <h3>{t.about.focusTitle}</h3>
+        <div class="chip-row">
+          {t.about.focusChips.map((chip) => (
+            <span class="chip"><span class={`dot dot-${chip.kind}`} aria-hidden="true"></span>{chip.label}</span>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <ProjectShowcase lang={lang} />
+
+  <section id="skills" class="section" aria-labelledby="skills-heading">
+    <h2 id="skills-heading" class="section-title reveal" data-decode><span class="num">03</span>{t.skills.title}</h2>
+    <div class="skills-grid">
+      {t.skills.groups.map((group, idx) => (
+        <div class={`card skill-group reveal ${idx === 1 ? 'd1' : idx === 2 ? 'd2' : ''}`}>
+          <h3>{group.title}</h3>
+          <div class="chip-row">
+            {group.items.map((item) => (
+              <span class="chip"><span class={`dot dot-${group.kind}`} aria-hidden="true"></span>{item}</span>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section id="contact" class="section" aria-labelledby="contact-heading">
+    <h2 id="contact-heading" class="section-title reveal" data-decode><span class="num">04</span>{t.contact.title}</h2>
+    <div class="contact-actions reveal">
+      <a class="btn btn-primary" href="/tg" target="_blank" rel="noopener nofollow">{t.contact.telegram}</a>
+      <a class="btn btn-ghost" href="/gh" target="_blank" rel="noopener">{t.contact.github}</a>
+    </div>
+
+    <div class="social-grid reveal d1">
+      {socialTiles.map((tile) => (
+        <a
+          class="social-item"
+          href={`/${tile.slug}`}
+          target="_blank"
+          rel={tile.nofollow ? 'noopener nofollow' : 'noopener'}
+          title={tile.label[lang]}
+          aria-label={tile.label[lang]}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href={`#i-${tile.icon}`} /></svg>
+        </a>
+      ))}
+    </div>
+
+    <ShortlinksDrawer lang={lang} />
+  </section>
+
+  <ProjectModal lang={lang} />
+</BaseLayout>
