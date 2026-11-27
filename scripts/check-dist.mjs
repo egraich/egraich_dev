@@ -22,7 +22,6 @@ const requiredFiles = [
   'certs.md',
   'links.md',
   'projects/wifi-cafe.md',
-  'projects/voicebot.md',
   'projects/pythonlife.md',
   'favicon-32.png',
   'favicon-192.png',

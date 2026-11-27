@@ -106,11 +106,11 @@ export function startWebGL2BG(canvas: HTMLCanvasElement, onDemote: () => void): 
       gl_Position = uProj * mv;
 
       float distZ = max(-mv.z, 0.2);
-      gl_PointSize = clamp(uSize * uScale / distZ, 1.0, 22.0);
+      gl_PointSize = clamp(uSize * uScale / distZ, 1.0, 18.0);
 
-      float twinkle = 1.0 + 0.2 * sin(t * (0.5 + aRnd) + aRnd * 6.2831);
-      vColor = (aColor * twinkle + vec3(0.19, 0.82, 0.83) * glow)
-             * exp(-0.0009 * mv.z * mv.z);
+      float twinkle = 1.0 + 0.16 * sin(t * (0.5 + aRnd) + aRnd * 6.2831);
+      vColor = (aColor * twinkle + vec3(0.09, 0.50, 0.56) * glow)
+             * exp(-0.00115 * mv.z * mv.z);
     }`;
 
   const fsSrc = `#version 300 es
@@ -121,7 +121,7 @@ export function startWebGL2BG(canvas: HTMLCanvasElement, onDemote: () => void): 
     void main() {
       float d = length(gl_PointCoord - 0.5);
       if (d > 0.5) discard;
-      float alpha = 1.0 - smoothstep(0.32, 0.5, d);
+      float alpha = (1.0 - smoothstep(0.18, 0.5, d)) * 0.78;
       fragColor = vec4(vColor, alpha);
     }`;
 
@@ -151,9 +151,10 @@ export function startWebGL2BG(canvas: HTMLCanvasElement, onDemote: () => void): 
   const colors = new Float32Array(N * 3);
   const rnds = new Float32Array(N);
 
-  const deep = [4 / 255, 44 / 255, 64 / 255];
-  const teal = [38 / 255, 145 / 255, 161 / 255];
-  const acc = [48 / 255, 208 / 255, 211 / 255];
+  // 70% restrained linear Three.js tone + 30% crisp sRGB lift
+  const deep = [0.0055, 0.0694, 0.1112];
+  const teal = [0.0583, 0.3687, 0.4389];
+  const acc = [0.0772, 0.6863, 0.7042];
 
   let k = 0;
   for (let r = 0; r < ROWS; r++) {
@@ -162,8 +163,8 @@ export function startWebGL2BG(canvas: HTMLCanvasElement, onDemote: () => void): 
       xz[k * 2 + 1] = (r - ROWS / 2) * GAP;
       const depth = r / ROWS;
       const rnd = Math.random();
-      const mult = 0.8 + rnd * 0.6;
-      if (rnd < 0.06) {
+      const mult = 0.65 + rnd * 0.48;
+      if (rnd < 0.04) {
         colors[k * 3] = acc[0] * mult;
         colors[k * 3 + 1] = acc[1] * mult;
         colors[k * 3 + 2] = acc[2] * mult;
@@ -341,7 +342,7 @@ export function startWebGL2BG(canvas: HTMLCanvasElement, onDemote: () => void): 
       gl.uniformMatrix4fv(uProj, false, projMat);
       gl.uniform1f(uTime, t);
       gl.uniform4fv(uRipples, ripplesFlat);
-      gl.uniform1f(uSize, 0.18);
+      gl.uniform1f(uSize, 0.16);
       gl.uniform1f(uScale, canvas.height * 0.5);
       gl.uniform1f(uWaveY, WAVE_Y);
       gl.drawArrays(gl.POINTS, 0, N);

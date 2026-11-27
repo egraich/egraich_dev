@@ -9,7 +9,10 @@ interface Props {
 const { lang } = Astro.props;
 const t = copy[lang];
 const allTags = Array.from(new Set(projects.flatMap((p) => p.tags)));
-const categories = Object.keys(t.projects.categories) as Array<keyof typeof t.projects.categories>;
+const presentCategories = new Set(projects.map((p) => p.category));
+const categories = (Object.keys(t.projects.categories) as Array<keyof typeof t.projects.categories>).filter((c) =>
+  presentCategories.has(c)
+);
 ---
 
 <section id="projects" class="section" aria-labelledby="projects-heading">

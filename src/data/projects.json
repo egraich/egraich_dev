@@ -36,42 +36,6 @@
     }
   },
   {
-    "id": "voicebot",
-    "slug": "voicebot",
-    "repo": "egraich/VoiceBot",
-    "featured": false,
-    "order": 2,
-    "date": "2026-11-17",
-    "category": "ai-bots",
-    "tags": ["Python", "aiogram", "Groq API", "MIT"],
-    "license": "MIT",
-    "icon": "mic",
-    "links": {
-      "github": "https://github.com/egraich/VoiceBot",
-      "paper": null,
-      "demo": null,
-      "video": null
-    },
-    "en": {
-      "title": "VoiceBot",
-      "summary": "Telegram bot that turns voice messages and videos into text with Groq. Drop an audio in, get the transcript back.",
-      "details": [
-        "Asynchronous Telegram bot built on aiogram with low-latency audio/video ingestion",
-        "Uses Groq Whisper inference for fast multilingual speech-to-text transcription",
-        "Handles voice notes, audio files, and video messages seamlessly"
-      ]
-    },
-    "ru": {
-      "title": "VoiceBot",
-      "summary": "Telegram-бот, который превращает голосовые и видео в текст с помощью Groq. Отправил аудио — получил расшифровку.",
-      "details": [
-        "Асинхронный Telegram-бот на базе aiogram для быстрой обработки аудио и видео",
-        "Использует Groq Whisper API для мгновенной мультиязычной расшифровки речи",
-        "Поддерживает голосовые сообщения, аудиофайлы и видеокружки"
-      ]
-    }
-  },
-  {
     "id": "pythonlife",
     "slug": "pythonlife",
     "repo": "egraich/PythonLife",
