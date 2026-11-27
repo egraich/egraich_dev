@@ -64,10 +64,10 @@ for (const htmlRel of ['index.html', 'ru/index.html', 'certs/index.html', 'ru/ce
 }
 
 // Validate projects/certs/links JSON consistency
-const projects = JSON.parse(await fs.readFile('src/data/projects.json', 'utf-8'));
+const projectFiles = (await fs.readdir('src/data/projects')).filter((f) => f.endsWith('.json'));
 const links = JSON.parse(await fs.readFile('src/data/links.json', 'utf-8'));
 const certs = JSON.parse(await fs.readFile('src/data/certs.json', 'utf-8'));
-if (!projects.length || !links.length || !certs.length) {
+if (!projectFiles.length || !links.length || !certs.length) {
   throw new Error('Data files must not be empty');
 }
 

@@ -1,4 +1,4 @@
-import projects from '../data/projects.json';
+import { projects } from './projects';
 import links from '../data/links.json';
 import certs from '../data/certs.json';
 import { copy, type Lang } from '../data/i18n';

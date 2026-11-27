@@ -4,10 +4,12 @@
   "version": "2.0.0",
   "private": true,
   "scripts": {
+    "predev": "node scripts/sync-projects.mjs",
     "dev": "astro dev",
+    "prebuild": "node scripts/sync-projects.mjs",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "node scripts/check-dist.mjs"
+    "check": "node scripts/sync-projects.mjs && node scripts/check-dist.mjs"
   },
   "dependencies": {
     "astro": "^5.7.0"

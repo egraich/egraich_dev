@@ -1,5 +1,5 @@
 ---
-import projects from '../data/projects.json';
+import { projects } from '../utils/projects';
 import { copy, type Lang } from '../data/i18n';
 
 interface Props {
@@ -13,6 +13,7 @@ const presentCategories = new Set(projects.map((p) => p.category));
 const categories = (Object.keys(t.projects.categories) as Array<keyof typeof t.projects.categories>).filter((c) =>
   presentCategories.has(c)
 );
+const sortKeys = ['featured', 'newest', 'stars', 'alpha'] as const;
 ---
 
 <section id="projects" class="section" aria-labelledby="projects-heading">
@@ -32,13 +33,45 @@ const categories = (Object.keys(t.projects.categories) as Array<keyof typeof t.p
     </div>
 
     <div class="sort-wrap">
-      <label for="project-sort" class="sort-label">{t.projects.sortLabel}</label>
-      <select id="project-sort" class="sort-select" data-project-sort>
-        <option value="featured">{t.projects.sortOptions.featured}</option>
-        <option value="newest">{t.projects.sortOptions.newest}</option>
-        <option value="stars">{t.projects.sortOptions.stars}</option>
-        <option value="alpha">{t.projects.sortOptions.alpha}</option>
-      </select>
+      <span id="sort-label" class="sort-label">{t.projects.sortLabel}</span>
+      <div class="custom-select" data-custom-select data-value="featured">
+        <button
+          type="button"
+          class="custom-select-trigger"
+          role="combobox"
+          aria-expanded="false"
+          aria-haspopup="listbox"
+          aria-controls="project-sort-list"
+          aria-labelledby="sort-label"
+          data-select-trigger
+        >
+          <span data-select-value>{t.projects.sortOptions.featured}</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chevron" /></svg>
+        </button>
+        <ul
+          id="project-sort-list"
+          class="custom-select-menu"
+          role="listbox"
+          aria-labelledby="sort-label"
+          tabindex="-1"
+          hidden
+          data-select-menu
+        >
+          {sortKeys.map((key, idx) => (
+            <li
+              id={`sort-opt-${key}`}
+              role="option"
+              data-value={key}
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              tabindex="-1"
+              class={`custom-select-option ${idx === 0 ? 'selected' : ''}`}
+            >
+              <span>{t.projects.sortOptions[key]}</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check" /></svg>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   </div>
 
@@ -61,7 +94,7 @@ const categories = (Object.keys(t.projects.categories) as Array<keyof typeof t.p
           data-project-card
           data-id={p.id}
           data-slug={p.slug}
-          data-repo={p.repo}
+          data-repo={p.repo || ''}
           data-cat={p.category}
           data-tags={p.tags.join('|')}
           data-date={p.date}
@@ -76,9 +109,11 @@ const categories = (Object.keys(t.projects.categories) as Array<keyof typeof t.p
               <div class="project-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><use href={`#i-${p.icon}`} /></svg>
               </div>
-              <span class="project-stars" data-repo-stars={p.repo} hidden>
-                &#9733; <span data-star-count>0</span>
-              </span>
+              {p.repo && (
+                <span class="project-stars" data-repo-stars={p.repo} hidden>
+                  &#9733; <span data-star-count>0</span>
+                </span>
+              )}
             </div>
 
             <h3 class="project-title">

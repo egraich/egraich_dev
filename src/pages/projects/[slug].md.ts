@@ -1,5 +1,5 @@
 import type { APIRoute, GetStaticPaths } from 'astro';
-import projects from '../../data/projects.json';
+import { projects } from '../../utils/projects';
 import { buildProjectMd } from '../../utils/seo';
 
 export const getStaticPaths: GetStaticPaths = () =>

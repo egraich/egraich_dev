@@ -114,7 +114,7 @@ if ('IntersectionObserver' in window && !reduced) {
         }
       });
     },
-    { threshold: 0.12, rootMargin: '0px 0px -6% 0px' }
+    { threshold: 0.05, rootMargin: '0px 0px -3% 0px' }
   );
   reveals.forEach((el) => io.observe(el));
 } else {
@@ -164,12 +164,12 @@ if (finePointer && !reduced && tier !== 'low') {
     });
   });
 
-  document.querySelectorAll<HTMLElement>('.btn, .social-item, .lang-switch').forEach((el) => {
+  document.querySelectorAll<HTMLElement>('.hero-cta .btn, .contact-actions .btn, .social-item').forEach((el) => {
     el.addEventListener('pointermove', (e) => {
       const r = el.getBoundingClientRect();
       const dx = e.clientX - (r.left + r.width / 2);
       const dy = e.clientY - (r.top + r.height / 2);
-      el.style.transform = `translate3d(${Math.max(-8, Math.min(8, dx * 0.22)).toFixed(1)}px,${Math.max(-8, Math.min(8, dy * 0.28)).toFixed(1)}px,0)`;
+      el.style.transform = `translate3d(${Math.max(-4, Math.min(4, dx * 0.14)).toFixed(1)}px,${Math.max(-4, Math.min(4, dy * 0.16)).toFixed(1)}px,0)`;
     });
     el.addEventListener('pointerleave', () => {
       el.style.transform = '';

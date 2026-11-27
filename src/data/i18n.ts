@@ -7,8 +7,8 @@ export const copy = {
     homeKeywords: 'egraich, hardware engineer, embedded systems, ESP32, C++, Python, Belarus',
     certsTitle: 'Certificates — egraich.dev',
     certsDesc: 'Certificates of egraich — verified programs and challenges. Hack Club Stardance (with NASA & AMD) and more.',
-    linksTitle: 'Shortlinks (egrai.ch) — egraich.dev',
-    linksDesc: 'Directory of ultra-short egrai.ch/* links for egraich: Telegram, GitHub, research paper, certificates, and social profiles.',
+    linksTitle: 'Short Links (egrai.ch) — egraich.dev',
+    linksDesc: 'Directory of egrai.ch/* short links for egraich: Telegram, GitHub, research paper, certificates, and social profiles.',
     nfTitle: '404 — egraich.dev',
     skipToMain: 'Skip to content',
     nav: {
@@ -38,10 +38,10 @@ export const copy = {
       title: 'About me',
       p1Before: "I'm a ",
       p1BoldAge: '-year-old developer',
-      p1Mid: ' from Belarus. I started my path with Python, and now I completely focus on engineering and building projects on ',
+      p1Mid: ' from Belarus. I started with Python and now focus primarily on embedded hardware and ',
       p1BoldHw: 'Arduino/ESP32 with C++',
       p1After: '.',
-      p2Before: 'Currently, I actively develop my own pet projects, specializing in embedded systems, AI integration, and ',
+      p2Before: 'Outside of hardware, I build AI-powered tools, developer utilities, and ',
       p2BoldTg: 'Telegram',
       p2After: ' bots.',
       focusTitle: 'Focus areas',
@@ -56,7 +56,7 @@ export const copy = {
     },
     projects: {
       title: 'Projects',
-      sub: 'Some of my projects — filter by category, tag, or sort order',
+      sub: 'Selected builds across embedded hardware and Python.',
       featuredBadge: '★ Featured',
       allCategories: 'All',
       categories: {
@@ -104,9 +104,9 @@ export const copy = {
       title: 'Contact',
       telegram: 'Telegram',
       github: 'GitHub',
-      shortlinksToggle: 'Ultra-short links (egrai.ch/*)',
-      shortlinksDesc: 'Tap any link below to copy its ultra-short egrai.ch URL for sharing.',
-      allShortlinksBtn: 'Open full /links/ directory →',
+      shortlinksToggle: 'Short links (egrai.ch)',
+      shortlinksDesc: 'Click any link below to copy its short egrai.ch address.',
+      allShortlinksBtn: 'Browse all links →',
       copyBtn: 'Copy',
       copiedToast: 'Copied:'
     },
@@ -123,8 +123,8 @@ export const copy = {
     },
     linksPage: {
       kicker: '~/links',
-      title: 'Ultra-Short Links',
-      sub: 'Quick-share egrai.ch/* redirects — click to copy the short URL or open the destination.',
+      title: 'Short Links',
+      sub: 'Quick egrai.ch redirects — copy a short link in one click or open it directly.',
       searchPlaceholder: 'Filter links (e.g. tg, paper, github)...',
       allGroups: 'All',
       groups: {
@@ -139,16 +139,16 @@ export const copy = {
       empty: 'No links match your search.'
     },
     palette: {
-      placeholder: 'Type a command, page, tag, or shortlink…',
-      hint: 'Navigate, copy egrai.ch/* links, filter projects, or switch visual tier',
+      placeholder: 'Search pages, projects, tags, or short links…',
+      hint: 'Jump to sections, copy egrai.ch links, or adjust graphics mode',
       close: 'Esc',
       groups: {
         nav: 'Navigation',
-        links: 'Copy Shortlink (egrai.ch/*)',
+        links: 'Short links (egrai.ch)',
         projects: 'Projects',
-        settings: 'Performance & Language'
+        settings: 'Preferences'
       },
-      tierLabel: 'Performance tier:',
+      tierLabel: 'Graphics:',
       tiers: {
         auto: 'Auto',
         high: 'High (WebGL2)',
@@ -158,7 +158,7 @@ export const copy = {
     },
     footer: {
       status: 'open to opportunities',
-      linksLabel: 'Shortlinks',
+      linksLabel: 'Short links',
       certsLabel: 'Certificates',
       llmsLabel: 'llms.txt'
     }
@@ -170,7 +170,7 @@ export const copy = {
     certsTitle: 'Сертификаты — egraich.dev',
     certsDesc: 'Сертификаты egraich — подтверждённые программы и челленджи. Hack Club Stardance (при участии NASA и AMD) и другие.',
     linksTitle: 'Короткие ссылки (egrai.ch) — egraich.dev',
-    linksDesc: 'Каталог сверхкоротких ссылок egrai.ch/* для egraich: Telegram, GitHub, научная статья, сертификаты и соцсети.',
+    linksDesc: 'Каталог коротких ссылок egrai.ch/* для egraich: Telegram, GitHub, научная статья, сертификаты и соцсети.',
     nfTitle: '404 — egraich.dev',
     skipToMain: 'Перейти к содержимому',
     nav: {
@@ -198,14 +198,14 @@ export const copy = {
     },
     about: {
       title: 'Обо мне',
-      p1Before: 'Я ',
-      p1BoldAge: '-летний разработчик',
-      p1Mid: ' из Беларуси. Я начинал свой путь с Python, а сейчас полностью переключился на создание проектов на ',
-      p1BoldHw: 'Arduino/ESP32 на C++',
+      p1Before: 'Мне ',
+      p1BoldAge: ' лет',
+      p1Mid: ', я разработчик из Беларуси. Начинал с Python, а сейчас в основном занимаюсь электроникой и проектами на ',
+      p1BoldHw: 'Arduino и ESP32 (C++)',
       p1After: '.',
-      p2Before: 'Сейчас я активно занимаюсь разработкой собственных пет-проектов, специализируясь на встраиваемых системах, интеграции ИИ и ',
+      p2Before: 'Помимо железа делаю пет-проекты на стыке ИИ, автоматизации и ',
       p2BoldTg: 'Telegram',
-      p2After: ' ботах.',
+      p2After: '-ботов.',
       focusTitle: 'Направления',
       focusChips: [
         { label: 'Встраиваемые системы', kind: 'hw' },
@@ -218,7 +218,7 @@ export const copy = {
     },
     projects: {
       title: 'Проекты',
-      sub: 'Некоторые из моих проектов — фильтрация по категориям, тегам и сортировка',
+      sub: 'Избранные проекты: от электроники на ESP32 до утилит на Python.',
       featuredBadge: '★ Избранное',
       allCategories: 'Все',
       categories: {
@@ -266,9 +266,9 @@ export const copy = {
       title: 'Контакты',
       telegram: 'Telegram',
       github: 'GitHub',
-      shortlinksToggle: 'Сверхкороткие ссылки (egrai.ch/*)',
-      shortlinksDesc: 'Нажми на любую ссылку ниже, чтобы в один клик скопировать короткий адрес egrai.ch.',
-      allShortlinksBtn: 'Открыть всю страницу /ru/links/ →',
+      shortlinksToggle: 'Короткие ссылки (egrai.ch)',
+      shortlinksDesc: 'Нажми на любую ссылку, чтобы скопировать короткий адрес egrai.ch.',
+      allShortlinksBtn: 'Все ссылки на одной странице →',
       copyBtn: 'Копировать',
       copiedToast: 'Скопировано:'
     },
@@ -285,8 +285,8 @@ export const copy = {
     },
     linksPage: {
       kicker: '~/links',
-      title: 'Сверхкороткие ссылки',
-      sub: 'Быстрые редиректы через egrai.ch/* — копируй короткий адрес в один клик или открывай напрямую.',
+      title: 'Короткие ссылки',
+      sub: 'Быстрые редиректы через egrai.ch — копируй в один клик или открывай напрямую.',
       searchPlaceholder: 'Поиск по ссылкам (например: tg, paper, github)...',
       allGroups: 'Все',
       groups: {
@@ -301,16 +301,16 @@ export const copy = {
       empty: 'По вашему запросу ничего не найдено.'
     },
     palette: {
-      placeholder: 'Введите команду, страницу, тег или короткую ссылку…',
-      hint: 'Навигация, копирование egrai.ch/*, фильтр проектов и режим производительности',
+      placeholder: 'Поиск по страницам, проектам, тегам и ссылкам…',
+      hint: 'Навигация, копирование egrai.ch, фильтры и режим графики',
       close: 'Esc',
       groups: {
         nav: 'Навигация',
-        links: 'Копировать ссылку (egrai.ch/*)',
+        links: 'Короткие ссылки (egrai.ch)',
         projects: 'Проекты',
-        settings: 'Производительность и язык'
+        settings: 'Настройки'
       },
-      tierLabel: 'Режим графики:',
+      tierLabel: 'Графика:',
       tiers: {
         auto: 'Авто',
         high: 'High (WebGL2)',

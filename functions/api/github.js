@@ -1,6 +1,6 @@
-import projects from '../../src/data/projects.json';
+import allowedRepos from '../../src/data/repos.generated.json';
 
-const ALLOWED_REPOS = projects.map((p) => p.repo).filter(Boolean);
+const ALLOWED_REPOS = Array.isArray(allowedRepos) ? allowedRepos.filter(Boolean) : [];
 const CACHE_TTL_SEC = 3600;
 
 export async function onRequestGet(context) {

@@ -235,7 +235,7 @@
     "showInSocialGrid": false,
     "nofollow": false,
     "label": { "en": "Stardance Certificate (PDF)", "ru": "Сертификат Stardance (PDF)" },
-    "desc": { "en": "Signed PDF certificate file", "ru": "PDF-файл сертификата" }
+    "desc": { "en": "Downloadable PDF certificate", "ru": "PDF-версия сертификата" }
   },
   {
     "slug": "cat",
@@ -247,7 +247,7 @@
     "showInSocialGrid": false,
     "nofollow": false,
     "label": { "en": "The Cat", "ru": "Кот" },
-    "desc": { "en": "Pet the cat easter egg", "ru": "Пасхалка с котом" }
+    "desc": { "en": "Meet the cat from the hero avatar", "ru": "Кот с главной страницы" }
   },
   {
     "slug": "wisecat",
@@ -259,7 +259,7 @@
     "showInSocialGrid": false,
     "nofollow": true,
     "label": { "en": "Wise Cat", "ru": "Wise Cat" },
-    "desc": { "en": "TikTok side channel", "ru": "Дополнительный TikTok" }
+    "desc": { "en": "Cat TikTok account", "ru": "TikTok с котом" }
   },
   {
     "slug": "school",

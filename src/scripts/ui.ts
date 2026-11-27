@@ -144,15 +144,16 @@ export function initProjectsInteractive(): void {
   const catBtns = document.querySelectorAll<HTMLButtonElement>('.filter-tab[data-cat]');
   const tagBtns = document.querySelectorAll<HTMLButtonElement>('[data-tag-filter]');
   const cardTagBtns = document.querySelectorAll<HTMLButtonElement>('[data-chip-tag]');
-  const sortSel = document.querySelector<HTMLSelectElement>('[data-project-sort]');
+  const selectRoot = document.querySelector<HTMLElement>('[data-custom-select]');
   const resetBtn = document.querySelector<HTMLButtonElement>('[data-filter-reset]');
   const emptyEl = document.querySelector<HTMLElement>('[data-projects-empty]');
 
   let activeCat = 'all';
+  let sortMode = selectRoot?.getAttribute('data-value') || 'featured';
   const activeTags = new Set<string>();
 
   function render() {
-    const mode = sortSel?.value || 'featured';
+    const mode = sortMode;
     const sorted = [...cards].sort((a, b) => {
       if (mode === 'newest') {
         return (b.getAttribute('data-date') || '').localeCompare(a.getAttribute('data-date') || '');
@@ -229,7 +230,90 @@ export function initProjectsInteractive(): void {
     });
   });
 
-  sortSel?.addEventListener('change', render);
+  if (selectRoot) {
+    const trigger = selectRoot.querySelector<HTMLButtonElement>('[data-select-trigger]');
+    const menu = selectRoot.querySelector<HTMLElement>('[data-select-menu]');
+    const valLabel = selectRoot.querySelector<HTMLElement>('[data-select-value]');
+    const options = Array.from(selectRoot.querySelectorAll<HTMLElement>('[role="option"]'));
+    let focusIdx = Math.max(0, options.findIndex((o) => o.getAttribute('aria-selected') === 'true'));
+
+    const setOpen = (open: boolean) => {
+      if (!trigger || !menu) return;
+      trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      menu.hidden = !open;
+      selectRoot.classList.toggle('open', open);
+      if (open) {
+        focusIdx = Math.max(0, options.findIndex((o) => o.getAttribute('aria-selected') === 'true'));
+        options[focusIdx]?.focus();
+      }
+    };
+
+    const choose = (opt: HTMLElement) => {
+      const val = opt.getAttribute('data-value') || 'featured';
+      sortMode = val;
+      selectRoot.setAttribute('data-value', val);
+      if (valLabel) valLabel.textContent = opt.querySelector('span')?.textContent || val;
+      options.forEach((o) => {
+        const sel = o === opt;
+        o.setAttribute('aria-selected', sel ? 'true' : 'false');
+        o.classList.toggle('selected', sel);
+      });
+      setOpen(false);
+      trigger?.focus();
+      render();
+    };
+
+    trigger?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setOpen(menu?.hidden !== false);
+    });
+
+    trigger?.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        setOpen(true);
+      }
+    });
+
+    options.forEach((opt, idx) => {
+      opt.addEventListener('click', (e) => {
+        e.stopPropagation();
+        choose(opt);
+      });
+      opt.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          focusIdx = (idx + 1) % options.length;
+          options[focusIdx]?.focus();
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          focusIdx = (idx - 1 + options.length) % options.length;
+          options[focusIdx]?.focus();
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          focusIdx = 0;
+          options[0]?.focus();
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          focusIdx = options.length - 1;
+          options[focusIdx]?.focus();
+        } else if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          choose(opt);
+        } else if (e.key === 'Escape') {
+          e.preventDefault();
+          setOpen(false);
+          trigger?.focus();
+        }
+      });
+    });
+
+    document.addEventListener('click', (e) => {
+      if (menu && !menu.hidden && !selectRoot.contains(e.target as Node)) {
+        setOpen(false);
+      }
+    });
+  }
 
   resetBtn?.addEventListener('click', () => {
     activeCat = 'all';
