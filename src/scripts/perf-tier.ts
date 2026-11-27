@@ -90,7 +90,7 @@ export function startRafLoop(
   let stopped = false;
   let running = !document.hidden;
   let rafId: number | null = null;
-  let lastT = performance.now();
+  let lastT = 0;
 
   let winFrames = 0;
   let winActiveMs = 0;
@@ -106,7 +106,7 @@ export function startRafLoop(
     rafId = null;
     if (stopped || !running) return;
 
-    const rawDt = now - lastT;
+    const rawDt = lastT > 0 ? now - lastT : 16.67;
     lastT = now;
     const dtMs = Math.min(Math.max(rawDt, 0), 100);
     const dt = dtMs > 0 ? dtMs / 1000 : 0.016;

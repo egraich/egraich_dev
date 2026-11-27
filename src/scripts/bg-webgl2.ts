@@ -7,6 +7,18 @@ const GAP = 0.56;
 const WAVE_Y = -3.4;
 const FOV_RAD = (58 * Math.PI) / 180;
 
+function srgbToLinear(c: number): number {
+  return c < 0.04045 ? c * 0.0773993808 : Math.pow(c * 0.9478672986 + 0.0521327014, 2.4);
+}
+
+function hexToLinear(hex: number): [number, number, number] {
+  return [
+    srgbToLinear(((hex >> 16) & 255) / 255),
+    srgbToLinear(((hex >> 8) & 255) / 255),
+    srgbToLinear((hex & 255) / 255)
+  ];
+}
+
 function perspective(out: Float32Array, fovy: number, aspect: number, near: number, far: number) {
   const f = 1.0 / Math.tan(fovy / 2);
   const nf = 1 / (near - far);
@@ -27,24 +39,21 @@ function lookAt(
   let len = Math.hypot(zx, zy, zz) || 1;
   zx /= len; zy /= len; zz /= len;
 
-  // up = (0, 1, 0)
+  // up = (0, 1, 0) -> x = normalize(cross(up, z))
   let xx = zz, xy = 0, xz = -zx;
   len = Math.hypot(xx, xy, xz) || 1;
   xx /= len; xy /= len; xz /= len;
 
+  // y = cross(z, x)
   const yx = zy * xz - zz * xy;
   const yy = zz * xx - zx * xz;
   const yz = zx * xy - zy * xx;
 
-  out[0] = xx; out[1] = yx; out[2] = zx; out[3] = 0;
-  out[4] = xy; out[5] = yy; out[6] = yz; out[7] = 0;
-  out[8] = xz; out[9] = yz === 0 ? 0 : yz; out[10] = zz; out[11] = 0;
-  // fix yz column properly:
-  out[1] = yx; out[5] = yy; out[9] = yz;
-  out[12] = -(xx * ex + xy * ey + xz * ez);
-  out[13] = -(yx * ex + yy * ey + yz * ez);
-  out[14] = -(zx * ex + zy * ey + zz * ez);
-  out[15] = 1;
+  // Column-major view matrix (rows are x, y, z)
+  out[0] = xx; out[4] = xy; out[8] = xz; out[12] = -(xx * ex + xy * ey + xz * ez);
+  out[1] = yx; out[5] = yy; out[9] = yz; out[13] = -(yx * ex + yy * ey + yz * ez);
+  out[2] = zx; out[6] = zy; out[10] = zz; out[14] = -(zx * ex + zy * ey + zz * ez);
+  out[3] = 0;  out[7] = 0;  out[11] = 0;  out[15] = 1;
 }
 
 function compileShader(gl: WebGL2RenderingContext, type: number, src: string): WebGLShader | null {
@@ -63,7 +72,8 @@ export function startWebGL2BG(canvas: HTMLCanvasElement, onDemote: () => void): 
   const gl = canvas.getContext('webgl2', {
     alpha: true,
     antialias: false,
-    depth: false,
+    depth: true,
+    premultipliedAlpha: true,
     powerPreference: 'high-performance'
   });
   if (!gl) return false;
@@ -101,16 +111,14 @@ export function startWebGL2BG(canvas: HTMLCanvasElement, onDemote: () => void): 
         glow += max(ring, 0.0) * 2.2;
       }
 
-      vec4 worldPos = vec4(aXZ.x, y + uWaveY, aXZ.y, 1.0);
-      vec4 mv = uView * worldPos;
+      vec4 mv = uView * vec4(aXZ.x, y + uWaveY, aXZ.y, 1.0);
       gl_Position = uProj * mv;
 
-      float distZ = max(-mv.z, 0.2);
-      gl_PointSize = clamp(uSize * uScale / distZ, 1.0, 20.0);
+      gl_PointSize = max(uSize * uScale / -mv.z, 1.0);
 
-      float twinkle = 1.0 + 0.18 * sin(t * (0.5 + aRnd) + aRnd * 6.2831);
-      vColor = (aColor * twinkle + vec3(0.11, 0.56, 0.60) * glow)
-             * exp(-0.00095 * mv.z * mv.z);
+      float twinkle = 1.0 + 0.2 * sin(t * (0.5 + aRnd) + aRnd * 6.2831);
+      vColor = (aColor * twinkle + vec3(0.19, 0.82, 0.83) * glow)
+             * exp(-0.0009 * mv.z * mv.z);
     }`;
 
   const fsSrc = `#version 300 es
@@ -120,9 +128,7 @@ export function startWebGL2BG(canvas: HTMLCanvasElement, onDemote: () => void): 
 
     void main() {
       float d = length(gl_PointCoord - 0.5);
-      if (d > 0.5) discard;
-      float alpha = 1.0 - smoothstep(0.28, 0.5, d);
-      fragColor = vec4(vColor, alpha);
+      fragColor = vec4(vColor, 1.0 - smoothstep(0.32, 0.5, d));
     }`;
 
   const vs = compileShader(gl, gl.VERTEX_SHADER, vsSrc);
@@ -151,10 +157,10 @@ export function startWebGL2BG(canvas: HTMLCanvasElement, onDemote: () => void): 
   const colors = new Float32Array(N * 3);
   const rnds = new Float32Array(N);
 
-  // Perceptual 70% restrained Three.js depth + 30% crisp WebGL2 presence
-  const deep = [0.004, 0.048, 0.088];
-  const teal = [0.042, 0.355, 0.435];
-  const acc = [0.065, 0.680, 0.700];
+  // Exact Three.js r170 linear-sRGB values for 0x042c40, 0x2691a1, 0x30d0d3
+  const cDeep = hexToLinear(0x042c40);
+  const cTeal = hexToLinear(0x2691a1);
+  const cAcc = hexToLinear(0x30d0d3);
 
   let k = 0;
   for (let r = 0; r < ROWS; r++) {
@@ -163,16 +169,16 @@ export function startWebGL2BG(canvas: HTMLCanvasElement, onDemote: () => void): 
       xz[k * 2 + 1] = (r - ROWS / 2) * GAP;
       const depth = r / ROWS;
       const rnd = Math.random();
-      const mult = 0.78 + rnd * 0.56;
-      if (rnd < 0.055) {
-        colors[k * 3] = acc[0] * mult;
-        colors[k * 3 + 1] = acc[1] * mult;
-        colors[k * 3 + 2] = acc[2] * mult;
+      const mult = 0.80 + rnd * 0.60;
+      if (rnd < 0.06) {
+        colors[k * 3] = cAcc[0] * mult;
+        colors[k * 3 + 1] = cAcc[1] * mult;
+        colors[k * 3 + 2] = cAcc[2] * mult;
       } else {
         const mix = depth * 0.85;
-        colors[k * 3] = (teal[0] + (deep[0] - teal[0]) * mix) * mult;
-        colors[k * 3 + 1] = (teal[1] + (deep[1] - teal[1]) * mix) * mult;
-        colors[k * 3 + 2] = (teal[2] + (deep[2] - teal[2]) * mix) * mult;
+        colors[k * 3] = (cTeal[0] + (cDeep[0] - cTeal[0]) * mix) * mult;
+        colors[k * 3 + 1] = (cTeal[1] + (cDeep[1] - cTeal[1]) * mix) * mult;
+        colors[k * 3 + 2] = (cTeal[2] + (cDeep[2] - cTeal[2]) * mix) * mult;
       }
       rnds[k] = Math.random();
       k++;
@@ -205,7 +211,7 @@ export function startWebGL2BG(canvas: HTMLCanvasElement, onDemote: () => void): 
   const uView = gl.getUniformLocation(prog, 'uView');
   const uProj = gl.getUniformLocation(prog, 'uProj');
   const uTime = gl.getUniformLocation(prog, 'uTime');
-  const uRipples = gl.getUniformLocation(prog, 'uRipples');
+  const uRipples = gl.getUniformLocation(prog, 'uRipples[0]') ?? gl.getUniformLocation(prog, 'uRipples');
   const uSize = gl.getUniformLocation(prog, 'uSize');
   const uScale = gl.getUniformLocation(prog, 'uScale');
   const uWaveY = gl.getUniformLocation(prog, 'uWaveY');
@@ -222,7 +228,7 @@ export function startWebGL2BG(canvas: HTMLCanvasElement, onDemote: () => void): 
 
   function resize() {
     if (dead) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const w = canvas.clientWidth || innerWidth;
     const h = canvas.clientHeight || innerHeight;
     canvas.width = Math.max(1, Math.floor(w * dpr));
@@ -305,8 +311,11 @@ export function startWebGL2BG(canvas: HTMLCanvasElement, onDemote: () => void): 
     { signal: ac.signal }
   );
 
+  // Exact Three.js AdditiveBlending (transparent: true, premultipliedAlpha: false)
   gl.enable(gl.BLEND);
-  gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+  gl.blendEquation(gl.FUNC_ADD);
+  gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+  gl.depthMask(false);
   gl.clearColor(0, 0, 0, 0);
 
   let loop: { stop: () => void } | null = null;
@@ -342,7 +351,7 @@ export function startWebGL2BG(canvas: HTMLCanvasElement, onDemote: () => void): 
       gl.uniformMatrix4fv(uProj, false, projMat);
       gl.uniform1f(uTime, t);
       gl.uniform4fv(uRipples, ripplesFlat);
-      gl.uniform1f(uSize, 0.175);
+      gl.uniform1f(uSize, 0.18);
       gl.uniform1f(uScale, canvas.height * 0.5);
       gl.uniform1f(uWaveY, WAVE_Y);
       gl.drawArrays(gl.POINTS, 0, N);
