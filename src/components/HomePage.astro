@@ -39,7 +39,6 @@ const jsonLd = buildHomeJsonLd(lang);
       <p class="hero-tag">{t.hero.tag}</p>
       <div class="hero-cta">
         <a href="#projects" class="btn btn-primary">{t.hero.ctaProjects}</a>
-        <a href={certsHref} class="btn btn-ghost">{t.hero.ctaCerts}</a>
         <a href="#contact" class="btn btn-ghost">{t.hero.ctaContact}</a>
       </div>
       <div class="hero-status"><span class="pulse" aria-hidden="true"></span>{t.hero.status}</div>
@@ -57,6 +56,7 @@ const jsonLd = buildHomeJsonLd(lang);
         <p>
           {t.about.p2Before}<strong>{t.about.p2BoldTg}</strong>{t.about.p2After}
         </p>
+        <a class="about-certs-link" href={certsHref}>{t.about.certsCta} &rarr;</a>
       </div>
       <div class="card about-stack reveal d1">
         <h3>{t.about.focusTitle}</h3>

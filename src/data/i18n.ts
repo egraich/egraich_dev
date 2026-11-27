@@ -7,29 +7,28 @@ export const copy = {
     homeKeywords: 'egraich, hardware engineer, embedded systems, ESP32, C++, Python, Belarus',
     certsTitle: 'Certificates — egraich.dev',
     certsDesc: 'Certificates of egraich — verified programs and challenges. Hack Club Stardance (with NASA & AMD) and more.',
-    linksTitle: 'Short Links (egrai.ch) — egraich.dev',
-    linksDesc: 'Directory of egrai.ch/* short links for egraich: Telegram, GitHub, research paper, certificates, and social profiles.',
+    linksTitle: 'Short Links — egraich.dev',
+    linksDesc: 'Short links and profiles for egraich: Telegram, GitHub, research paper, certificates, and socials.',
     nfTitle: '404 — egraich.dev',
     skipToMain: 'Skip to content',
     nav: {
       about: 'About',
       projects: 'Projects',
       skills: 'Skills',
-      certs: 'Certs',
+      certs: 'Certificates',
       links: 'Links',
       contact: 'Contact',
       menuOpen: 'Open navigation menu',
       menuClose: 'Close navigation menu',
       langSwitch: 'RU',
       langSwitchTitle: 'Русская версия',
-      cmdHint: 'Search & shortcuts (Ctrl+K)'
+      cmdHint: 'Quick search (Ctrl+K)'
     },
     hero: {
       avatarAlt: 'egraich avatar',
       role: 'Hardware & Software Engineer',
       tag: 'ESP32, C++ & Telegram bots',
       ctaProjects: 'View projects',
-      ctaCerts: 'Certificates',
       ctaContact: 'Contact me',
       status: 'open to interesting projects',
       scrollAria: 'Scroll down'
@@ -44,6 +43,7 @@ export const copy = {
       p2Before: 'Outside of hardware, I build AI-powered tools, developer utilities, and ',
       p2BoldTg: 'Telegram',
       p2After: ' bots.',
+      certsCta: 'View certificates',
       focusTitle: 'Focus areas',
       focusChips: [
         { label: 'Embedded', kind: 'hw' },
@@ -104,9 +104,9 @@ export const copy = {
       title: 'Contact',
       telegram: 'Telegram',
       github: 'GitHub',
-      shortlinksToggle: 'Short links (egrai.ch)',
-      shortlinksDesc: 'Click any link below to copy its short egrai.ch address.',
-      allShortlinksBtn: 'Browse all links →',
+      shortlinksToggle: 'Short links',
+      shortlinksDesc: 'Quick links for sharing:',
+      allShortlinksBtn: 'All links →',
       copyBtn: 'Copy',
       copiedToast: 'Copied:'
     },
@@ -123,9 +123,9 @@ export const copy = {
     },
     linksPage: {
       kicker: '~/links',
-      title: 'Short Links',
-      sub: 'Quick egrai.ch redirects — copy a short link in one click or open it directly.',
-      searchPlaceholder: 'Filter links (e.g. tg, paper, github)...',
+      title: 'Short links',
+      sub: 'Profiles, papers, and direct contacts in one place.',
+      searchPlaceholder: 'Search links (e.g. tg, paper, github)...',
       allGroups: 'All',
       groups: {
         contact: 'Contact',
@@ -134,33 +134,25 @@ export const copy = {
         docs: 'Docs & Certs',
         fun: 'Extras'
       },
-      copyShort: 'Copy egrai.ch',
+      copyShort: 'Copy',
       openTarget: 'Open',
       empty: 'No links match your search.'
     },
     palette: {
-      placeholder: 'Search pages, projects, tags, or short links…',
-      hint: 'Jump to sections, copy egrai.ch links, or adjust graphics mode',
+      placeholder: 'Search projects, links, sections…',
+      hint: '↑↓ navigate · Enter open/copy · Esc close',
       close: 'Esc',
       groups: {
         nav: 'Navigation',
-        links: 'Short links (egrai.ch)',
+        links: 'Short links',
         projects: 'Projects',
-        settings: 'Preferences'
-      },
-      tierLabel: 'Graphics:',
-      tiers: {
-        auto: 'Auto',
-        high: 'High (WebGL2)',
-        medium: 'Medium (2D)',
-        low: 'Low (Static)'
+        settings: 'Language'
       }
     },
     footer: {
       status: 'open to opportunities',
-      linksLabel: 'Short links',
-      certsLabel: 'Certificates',
-      llmsLabel: 'llms.txt'
+      linksLabel: 'Links',
+      certsLabel: 'Certificates'
     }
   },
   ru: {
@@ -169,8 +161,8 @@ export const copy = {
     homeKeywords: 'egraich, embedded, ESP32, C++, Python, встраиваемые системы, Беларусь',
     certsTitle: 'Сертификаты — egraich.dev',
     certsDesc: 'Сертификаты egraich — подтверждённые программы и челленджи. Hack Club Stardance (при участии NASA и AMD) и другие.',
-    linksTitle: 'Короткие ссылки (egrai.ch) — egraich.dev',
-    linksDesc: 'Каталог коротких ссылок egrai.ch/* для egraich: Telegram, GitHub, научная статья, сертификаты и соцсети.',
+    linksTitle: 'Короткие ссылки — egraich.dev',
+    linksDesc: 'Короткие ссылки и профили egraich: Telegram, GitHub, научная статья, сертификаты и соцсети.',
     nfTitle: '404 — egraich.dev',
     skipToMain: 'Перейти к содержимому',
     nav: {
@@ -184,14 +176,13 @@ export const copy = {
       menuClose: 'Закрыть меню навигации',
       langSwitch: 'EN',
       langSwitchTitle: 'English version',
-      cmdHint: 'Поиск и команды (Ctrl+K)'
+      cmdHint: 'Быстрый поиск (Ctrl+K)'
     },
     hero: {
       avatarAlt: 'аватар egraich',
       role: 'Инженер в области железа и ПО',
       tag: 'ESP32, C++ & Telegram-боты',
       ctaProjects: 'Проекты',
-      ctaCerts: 'Сертификаты',
       ctaContact: 'Связаться',
       status: 'открыт к интересным проектам',
       scrollAria: 'Прокрутить вниз'
@@ -206,6 +197,7 @@ export const copy = {
       p2Before: 'Помимо железа делаю пет-проекты на стыке ИИ, автоматизации и ',
       p2BoldTg: 'Telegram',
       p2After: '-ботов.',
+      certsCta: 'Сертификаты и достижения',
       focusTitle: 'Направления',
       focusChips: [
         { label: 'Встраиваемые системы', kind: 'hw' },
@@ -266,9 +258,9 @@ export const copy = {
       title: 'Контакты',
       telegram: 'Telegram',
       github: 'GitHub',
-      shortlinksToggle: 'Короткие ссылки (egrai.ch)',
-      shortlinksDesc: 'Нажми на любую ссылку, чтобы скопировать короткий адрес egrai.ch.',
-      allShortlinksBtn: 'Все ссылки на одной странице →',
+      shortlinksToggle: 'Короткие ссылки',
+      shortlinksDesc: 'Быстрые ссылки:',
+      allShortlinksBtn: 'Все ссылки →',
       copyBtn: 'Копировать',
       copiedToast: 'Скопировано:'
     },
@@ -286,8 +278,8 @@ export const copy = {
     linksPage: {
       kicker: '~/links',
       title: 'Короткие ссылки',
-      sub: 'Быстрые редиректы через egrai.ch — копируй в один клик или открывай напрямую.',
-      searchPlaceholder: 'Поиск по ссылкам (например: tg, paper, github)...',
+      sub: 'Все профили, документы и контакты в одном месте.',
+      searchPlaceholder: 'Поиск по ссылкам (tg, paper, github)...',
       allGroups: 'Все',
       groups: {
         contact: 'Связь',
@@ -296,33 +288,25 @@ export const copy = {
         docs: 'Документы и сертификаты',
         fun: 'Дополнительно'
       },
-      copyShort: 'Копировать egrai.ch',
+      copyShort: 'Копировать',
       openTarget: 'Открыть',
       empty: 'По вашему запросу ничего не найдено.'
     },
     palette: {
-      placeholder: 'Поиск по страницам, проектам, тегам и ссылкам…',
-      hint: 'Навигация, копирование egrai.ch, фильтры и режим графики',
+      placeholder: 'Поиск по проектам, ссылкам, разделам…',
+      hint: '↑↓ выбор · Enter открыть/скопировать · Esc закрыть',
       close: 'Esc',
       groups: {
         nav: 'Навигация',
-        links: 'Короткие ссылки (egrai.ch)',
+        links: 'Короткие ссылки',
         projects: 'Проекты',
-        settings: 'Настройки'
-      },
-      tierLabel: 'Графика:',
-      tiers: {
-        auto: 'Авто',
-        high: 'High (WebGL2)',
-        medium: 'Medium (2D)',
-        low: 'Low (Статика)'
+        settings: 'Язык'
       }
     },
     footer: {
       status: 'открыт к предложениям',
-      linksLabel: 'Короткие ссылки',
-      certsLabel: 'Сертификаты',
-      llmsLabel: 'llms.txt'
+      linksLabel: 'Ссылки',
+      certsLabel: 'Сертификаты'
     }
   }
 } as const;

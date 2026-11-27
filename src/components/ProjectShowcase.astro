@@ -8,7 +8,9 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = copy[lang];
-const allTags = Array.from(new Set(projects.flatMap((p) => p.tags)));
+const allTags = Array.from(
+  new Set(projects.flatMap((p) => p.tags.filter((tag) => tag !== p.license)))
+);
 const presentCategories = new Set(projects.map((p) => p.category));
 const categories = (Object.keys(t.projects.categories) as Array<keyof typeof t.projects.categories>).filter((c) =>
   presentCategories.has(c)

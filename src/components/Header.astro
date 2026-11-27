@@ -13,7 +13,6 @@ const t = copy[lang];
 const base = lang === 'ru' ? '/ru/' : '/';
 const anchor = (hash: string) => (isHome ? hash : `${base}${hash}`);
 const certsHref = lang === 'ru' ? '/ru/certs/' : '/certs/';
-const linksHref = lang === 'ru' ? '/ru/links/' : '/links/';
 const otherLang = lang === 'ru' ? 'en' : 'ru';
 ---
 
@@ -27,7 +26,6 @@ const otherLang = lang === 'ru' ? 'en' : 'ru';
         <a href={anchor('#projects')}>{t.nav.projects}</a>
         <a href={anchor('#skills')}>{t.nav.skills}</a>
         <a href={certsHref}>{t.nav.certs}</a>
-        <a href={linksHref}>{t.nav.links}</a>
         <a href={anchor('#contact')}>{t.nav.contact}</a>
       </nav>
 

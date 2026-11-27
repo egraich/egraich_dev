@@ -265,6 +265,4 @@ initLinksDirectory();
 initProjectsInteractive();
 initProjectModal();
 initGithubHydration();
-initCommandPalette(() => {
-  location.reload();
-});
+initCommandPalette();

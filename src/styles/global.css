@@ -265,6 +265,11 @@ html.tier-medium .aurora { display: block; }
 .about-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 1.4rem; align-items: stretch; }
 .about-bio p + p { margin-top: .95rem; }
 .about-bio strong { font-weight: 600; color: var(--accent-strong); }
+.about-certs-link {
+  display: inline-flex; align-items: center; gap: .35rem; margin-top: 1.15rem;
+  font-family: var(--font-mono); font-size: .82rem; font-weight: 600; color: var(--accent);
+}
+.about-certs-link:hover { color: var(--accent-strong); text-shadow: 0 0 12px rgba(var(--accent-rgb), .5); }
 .about-stack h3, .skill-group h3 {
   margin-bottom: 1rem; font-family: var(--font-mono);
   font-size: .78rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--text-faint);

@@ -93,18 +93,6 @@ const shortlinks = links.filter((l) => l.showInShortlinks);
         <a class="palette-item" href={otherHref} data-lang={otherLang} data-cmd-item data-keywords="language язык en ru">
           <span>{t.nav.langSwitchTitle}</span><kbd>{t.nav.langSwitch}</kbd>
         </a>
-        {(['auto', 'high', 'medium', 'low'] as const).map((mode) => (
-          <button
-            type="button"
-            class="palette-item"
-            data-cmd-item
-            data-set-tier={mode}
-            data-keywords={`tier performance graphics mode производительность графика ${mode}`}
-          >
-            <span>{t.palette.tierLabel} {t.palette.tiers[mode]}</span>
-            <kbd data-tier-badge={mode}>tier</kbd>
-          </button>
-        ))}
       </div>
     </div>
 

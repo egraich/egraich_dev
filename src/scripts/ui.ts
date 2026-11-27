@@ -1,5 +1,3 @@
-import { getTierOverride, setTierOverride, type TierOverride } from './perf-tier';
-
 interface ProjectRecord {
   id: string;
   slug: string;
@@ -444,7 +442,7 @@ export function initProjectModal(): void {
   });
 }
 
-export function initCommandPalette(onTierChange: (mode: TierOverride) => void): void {
+export function initCommandPalette(): void {
   const palette = document.getElementById('cmd-palette');
   const input = document.getElementById('cmd-input') as HTMLInputElement | null;
   if (!palette || !input) return;
@@ -453,14 +451,6 @@ export function initCommandPalette(onTierChange: (mode: TierOverride) => void): 
   const groups = Array.from(palette.querySelectorAll<HTMLElement>('.palette-group'));
   let activeIndex = 0;
   let lastFocus: HTMLElement | null = null;
-
-  function syncTierBadges() {
-    const current = getTierOverride();
-    palette!.querySelectorAll<HTMLElement>('[data-tier-badge]').forEach((badge) => {
-      const mode = badge.getAttribute('data-tier-badge');
-      badge.textContent = mode === current ? 'active' : 'tier';
-    });
-  }
 
   function visibleItems(): HTMLElement[] {
     return items.filter((el) => !el.hidden);
@@ -490,7 +480,6 @@ export function initCommandPalette(onTierChange: (mode: TierOverride) => void): 
 
   function open() {
     lastFocus = document.activeElement as HTMLElement | null;
-    syncTierBadges();
     input!.value = '';
     filter();
     palette!.hidden = false;
@@ -515,18 +504,8 @@ export function initCommandPalette(onTierChange: (mode: TierOverride) => void): 
       return;
     }
     const item = target?.closest<HTMLElement>('[data-cmd-item]');
-    if (item) {
-      const tierMode = item.getAttribute('data-set-tier') as TierOverride | null;
-      if (tierMode) {
-        setTierOverride(tierMode);
-        onTierChange(tierMode);
-        syncTierBadges();
-        close();
-        return;
-      }
-      if (item.hasAttribute('data-copy-url') || item.tagName === 'A') {
-        close();
-      }
+    if (item && (item.hasAttribute('data-copy-url') || item.tagName === 'A')) {
+      close();
     }
   });
 
