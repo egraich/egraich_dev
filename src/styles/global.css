@@ -128,6 +128,7 @@ html.tier-medium .aurora { display: block; }
 }
 .site-nav a:hover, .site-nav a.active { color: var(--text); }
 .site-nav a:hover::after, .site-nav a.active::after { right: 0; }
+.nav-divider { width: 1px; height: 14px; align-self: center; background: var(--border); flex: none; }
 
 .header-actions { display: flex; align-items: center; gap: .55rem; margin-left: .4rem; }
 
@@ -699,6 +700,7 @@ html.cursor-fx, html.cursor-fx * { cursor: none !important; }
   }
   .site-header.nav-open .site-nav { display: flex; }
   .site-nav a { padding: .55rem 0; font-size: .98rem; }
+  .nav-divider { width: 100%; height: 1px; margin: .35rem 0; }
   .header-actions { margin-left: auto; }
   .nav-toggle { display: inline-flex; }
   .cmd-trigger kbd { display: none; }

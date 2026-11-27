@@ -13,6 +13,7 @@ const t = copy[lang];
 const base = lang === 'ru' ? '/ru/' : '/';
 const anchor = (hash: string) => (isHome ? hash : `${base}${hash}`);
 const certsHref = lang === 'ru' ? '/ru/certs/' : '/certs/';
+const isCertsPage = Astro.url.pathname.replace(/\/?$/, '/') === certsHref;
 const otherLang = lang === 'ru' ? 'en' : 'ru';
 ---
 
@@ -25,8 +26,15 @@ const otherLang = lang === 'ru' ? 'en' : 'ru';
         <a href={anchor('#about')}>{t.nav.about}</a>
         <a href={anchor('#projects')}>{t.nav.projects}</a>
         <a href={anchor('#skills')}>{t.nav.skills}</a>
-        <a href={certsHref}>{t.nav.certs}</a>
         <a href={anchor('#contact')}>{t.nav.contact}</a>
+        <span class="nav-divider" aria-hidden="true"></span>
+        <a
+          href={certsHref}
+          class:list={[{ active: isCertsPage }]}
+          aria-current={isCertsPage ? 'page' : undefined}
+        >
+          {t.nav.certs}
+        </a>
       </nav>
 
       <div class="header-actions">

@@ -134,8 +134,9 @@ if ('IntersectionObserver' in window && navLinks.length) {
     (entries) => {
       entries.forEach((en) => {
         if (!en.isIntersecting) return;
+        const id = en.target.id;
         navLinks.forEach((a) => {
-          a.classList.toggle('active', a.getAttribute('href') === `#${en.target.id}`);
+          a.classList.toggle('active', id !== 'top' && a.getAttribute('href') === `#${id}`);
         });
       });
     },
