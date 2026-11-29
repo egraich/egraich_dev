@@ -105,8 +105,8 @@ const sortKeys = ['featured', 'newest', 'stars', 'alpha'] as const;
           data-title={loc.title}
           data-stars="0"
         >
-          {p.featured && <span class="project-featured">{t.projects.featuredBadge}</span>}
           <div class="tilt-inner">
+            {p.featured && <span class="project-featured">{t.projects.featuredBadge}</span>}
             <div class="project-head">
               <div class="project-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><use href={`#i-${p.icon}`} /></svg>

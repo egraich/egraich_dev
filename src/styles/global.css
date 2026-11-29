@@ -365,10 +365,10 @@ html.tier-medium .aurora { display: block; }
   border-color: rgba(var(--accent-rgb), .45); transform: translateY(-4px);
   box-shadow: var(--glow-soft), 0 10px 34px rgba(0, 0, 0, .35);
 }
-.tilt-inner { will-change: transform; transition: transform .18s ease; display: flex; flex-direction: column; flex: 1; }
+.tilt-inner { position: relative; will-change: transform; transition: transform .18s ease; display: flex; flex-direction: column; flex: 1; }
 
 .project-featured {
-  position: absolute; top: 1rem; right: 1rem; z-index: 1; padding: .26rem .7rem;
+  position: absolute; top: 0; right: 0; z-index: 1; padding: .26rem .7rem;
   font-family: var(--font-mono); font-size: .68rem; font-weight: 700;
   letter-spacing: .1em; text-transform: uppercase; color: var(--accent-ink);
   background: linear-gradient(135deg, var(--accent), var(--teal)); border-radius: 999px;
