@@ -18,19 +18,11 @@
   "en": {
     "title": "PythonLife",
     "summary": "Conway's Game of Life on NumPy with a Pygame renderer. Built to explore cellular automata and vectorized NumPy simulation.",
-    "details": [
-      "Vectorized cellular automaton step calculation using NumPy array slicing and convolution",
-      "Real-time interactive grid rendering and cell editing with Pygame",
-      "Built as an exploration of cellular automata rules and high-throughput NumPy patterns"
-    ]
+    "details": []
   },
   "ru": {
     "title": "PythonLife",
     "summary": "«Жизнь» Конвея на NumPy с рендером в Pygame. Сделал, чтобы на практике разобрать клеточные автоматы и векторизацию в NumPy.",
-    "details": [
-      "Векторизованный расчёт поколений клеточного автомата средствами NumPy",
-      "Интерактивная отрисовка сетки и управление симуляцией в реальном времени через Pygame",
-      "Проект для изучения клеточных автоматов и оптимизации матричных вычислений"
-    ]
+    "details": []
   }
 }

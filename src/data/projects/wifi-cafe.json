@@ -18,19 +18,11 @@
   "en": {
     "title": "WiFi-cafe",
     "summary": "Queue system for cafés: your order status shows up right in the phone's Wi-Fi list, broadcast as 802.11 beacon frames. No app, no network, no sign-in. Runs on an ESP32.",
-    "details": [
-      "Broadcasts live order readiness directly via custom 802.11 management beacon SSIDs on ESP32",
-      "Zero client-side requirements — works out of the box in any smartphone Wi-Fi scanner",
-      "Backed by an engineering research paper describing packet structure, timing, and field tests"
-    ]
+    "details": []
   },
   "ru": {
     "title": "WiFi-cafe",
     "summary": "Система очередей для кафе: статус заказа виден прямо в списке Wi-Fi сетей телефона — транслируется beacon-фреймами 802.11. Без приложения, без сети, без регистрации. Работает на ESP32.",
-    "details": [
-      "Транслирует статус готовности заказа прямо через кастомные 802.11 beacon-фреймы на ESP32",
-      "Не требует установки приложения, регистрации или подключения к Wi-Fi сети",
-      "Сопровождается исследовательской работой (доступна в PDF)"
-    ]
+    "details": []
   }
 }

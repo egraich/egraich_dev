@@ -37,7 +37,7 @@ for (const file of entries) {
     throw new Error(`${file}: links.github is required`);
   }
   for (const lang of ['en', 'ru']) {
-    if (!data[lang]?.title || !data[lang]?.summary || !Array.isArray(data[lang]?.details) || !data[lang].details.length) {
+    if (!data[lang]?.title || !data[lang]?.summary || (data[lang].details !== undefined && !Array.isArray(data[lang].details))) {
       throw new Error(`${file}: incomplete "${lang}" block`);
     }
   }

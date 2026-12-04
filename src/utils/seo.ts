@@ -7,7 +7,7 @@ const SITE = 'https://egraich.dev';
 
 export function buildSameAs(): string[] {
   return links
-    .filter((l) => ['github', 'linkedin', 'orcid', 'huggingface', 'youtube', 'x', 'habr', 'reddit', 'instagram', 'tiktok', 'twitch', 'threads'].includes(l.aliases[0] || l.slug) || ['gh', 'in', 'orcid', 'hf', 'yt', 'x', 'habr', 'rd', 'ig', 'tt', 'tv', 'threads'].includes(l.slug))
+    .filter((l) => l.showInShortlinks)
     .map((l) => l.target)
     .filter((t) => t.startsWith('https://'));
 }
@@ -158,7 +158,8 @@ export function buildHomeMd(lang: Lang): string {
       const loc = p[lang];
       const linksList = [`GitHub: ${p.links.github}`];
       if (p.links.paper) linksList.push(`Research Paper: ${SITE}${p.links.paper}`);
-      return `### ${loc.title}\n- Category: ${p.category}\n- Tags: ${p.tags.join(', ')}\n- Date: ${p.date}\n- Summary: ${loc.summary}\n- Highlights:\n${loc.details.map((d) => `  - ${d}`).join('\n')}\n- Links: ${linksList.join(' | ')}`;
+      const highlights = loc.details?.length ? `\n- Highlights:\n${loc.details.map((d) => `  - ${d}`).join('\n')}` : '';
+      return `### ${loc.title}\n- Category: ${p.category}\n- Tags: ${p.tags.join(', ')}\n- Date: ${p.date}\n- Summary: ${loc.summary}${highlights}\n- Links: ${linksList.join(' | ')}`;
     })
     .join('\n\n');
 
@@ -219,13 +220,13 @@ ${items}
 
 export function buildLinksMd(): string {
   const rows = links
-    .filter((l) => l.group !== 'internal')
+    .filter((l) => l.showInShortlinks)
     .map((l) => `- \`egrai.ch/${l.slug}\` -> ${l.target.startsWith('/') ? SITE + l.target : l.target} — ${l.label.en} (${l.desc.en})`)
     .join('\n');
 
-  return `# Ultra-Short Links (egrai.ch) — egraich.dev
+  return `# Short Links — egraich.dev
 
-> All public shortlinks and redirects managed by egraich.dev.
+> Public social links and profiles for egraich.
 
 ${rows}
 `;
@@ -234,6 +235,8 @@ ${rows}
 export function buildProjectMd(slug: string): string {
   const p = projects.find((item) => item.slug === slug);
   if (!p) return '';
+  const enDetails = p.en.details?.length ? `\n## Highlights (EN)\n${p.en.details.map((d) => `- ${d}`).join('\n')}\n` : '';
+  const ruDetails = p.ru.details?.length ? `\n${p.ru.details.map((d) => `- ${d}`).join('\n')}\n` : '';
   return `# ${p.en.title}
 
 > ${p.en.summary}
@@ -241,17 +244,12 @@ export function buildProjectMd(slug: string): string {
 - Repository: ${p.links.github}
 - Category: ${p.category}
 - Tags: ${p.tags.join(', ')}
-- License: ${p.license}
+- License: ${p.license || 'MIT'}
 - Date: ${p.date}
-${p.links.paper ? `- Research Paper: ${SITE}/WiFi-cafe_Research_Paper_by_Heorhi_Babchuk.pdf\n` : ''}
-## Highlights (EN)
-${p.en.details.map((d) => `- ${d}`).join('\n')}
-
+${p.links.paper ? `- Research Paper: ${SITE}/WiFi-cafe_Research_Paper_by_Heorhi_Babchuk.pdf\n` : ''}${enDetails}
 ## Описание (RU)
 ${p.ru.summary}
-
-${p.ru.details.map((d) => `- ${d}`).join('\n')}
-`;
+${ruDetails}`;
 }
 
 export function buildLlmsFullTxt(): string {

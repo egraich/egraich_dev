@@ -28,20 +28,20 @@
     },
     "en": {
       "type": "object",
-      "required": ["title", "summary", "details"],
+      "required": ["title", "summary"],
       "properties": {
         "title": { "type": "string" },
         "summary": { "type": "string" },
-        "details": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+        "details": { "type": "array", "items": { "type": "string" } }
       }
     },
     "ru": {
       "type": "object",
-      "required": ["title", "summary", "details"],
+      "required": ["title", "summary"],
       "properties": {
         "title": { "type": "string" },
         "summary": { "type": "string" },
-        "details": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+        "details": { "type": "array", "items": { "type": "string" } }
       }
     }
   }

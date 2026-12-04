@@ -141,13 +141,15 @@ const sortKeys = ['featured', 'newest', 'stars', 'alpha'] as const;
                   {t.projects.paperBtn}
                 </a>
               )}
-              <button
-                type="button"
-                class="project-link project-link-btn"
-                data-open-project={p.id}
-              >
-                {t.projects.detailsBtn} &rarr;
-              </button>
+              {(Boolean(p.links.demo || p.links.video) || (loc.details && loc.details.length > 0)) && (
+                <button
+                  type="button"
+                  class="project-link project-link-btn"
+                  data-open-project={p.id}
+                >
+                  {t.projects.detailsBtn} &rarr;
+                </button>
+              )}
             </div>
           </div>
           <div class="tilt-glare" aria-hidden="true"></div>

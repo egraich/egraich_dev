@@ -10,7 +10,10 @@ interface Props {
 const { lang } = Astro.props;
 const t = copy[lang];
 const visibleLinks = links.filter((l) => l.showInShortlinks);
-const groups = Object.keys(t.linksPage.groups) as Array<keyof typeof t.linksPage.groups>;
+const presentGroups = new Set(visibleLinks.map((l) => l.group));
+const groups = (Object.keys(t.linksPage.groups) as Array<keyof typeof t.linksPage.groups>).filter((g) =>
+  presentGroups.has(g)
+);
 ---
 
 <BaseLayout
