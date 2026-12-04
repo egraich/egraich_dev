@@ -9,7 +9,7 @@
     "showInSocialGrid": false,
     "nofollow": true,
     "label": { "en": "Telegram", "ru": "Telegram" },
-    "desc": { "en": "Direct messages & updates", "ru": "Личные сообщения и связь" }
+    "desc": { "en": "Direct messages", "ru": "Личные сообщения" }
   },
   {
     "slug": "gh",
@@ -21,7 +21,7 @@
     "showInSocialGrid": false,
     "nofollow": false,
     "label": { "en": "GitHub", "ru": "GitHub" },
-    "desc": { "en": "Open-source repositories", "ru": "Репозитории и исходный код" }
+    "desc": { "en": "Open-source repositories", "ru": "Открытые репозитории" }
   },
   {
     "slug": "ds",
@@ -34,7 +34,7 @@
     "nofollow": true,
     "icon": "discord",
     "label": { "en": "Discord", "ru": "Discord" },
-    "desc": { "en": "Discord profile", "ru": "Профиль в Discord" }
+    "desc": { "en": "Hangout & favorite games", "ru": "Общение и любимые игры" }
   },
   {
     "slug": "in",
@@ -73,7 +73,7 @@
     "nofollow": false,
     "icon": "youtube",
     "label": { "en": "YouTube", "ru": "YouTube" },
-    "desc": { "en": "Project demos & videos", "ru": "Демо проектов и видео" }
+    "desc": { "en": "Project demos", "ru": "Демо проектов" }
   },
   {
     "slug": "orcid",
@@ -125,7 +125,7 @@
     "nofollow": true,
     "icon": "twitch",
     "label": { "en": "Twitch", "ru": "Twitch" },
-    "desc": { "en": "Live coding & streams", "ru": "Стримы и лайв-кодинг" }
+    "desc": { "en": "Twitch profile", "ru": "Профиль на Twitch" }
   },
   {
     "slug": "x",
@@ -138,7 +138,7 @@
     "nofollow": false,
     "icon": "x",
     "label": { "en": "X (Twitter)", "ru": "X (Twitter)" },
-    "desc": { "en": "Posts & dev updates", "ru": "Посты и обновления" }
+    "desc": { "en": "Posts & dev news", "ru": "Посты и новости разработки" }
   },
   {
     "slug": "hf",
@@ -151,7 +151,7 @@
     "nofollow": false,
     "icon": "huggingface",
     "label": { "en": "Hugging Face", "ru": "Hugging Face" },
-    "desc": { "en": "Models, spaces & AI", "ru": "Модели, Spaces и ИИ" }
+    "desc": { "en": "My models & datasets", "ru": "Мои модели и датасеты" }
   },
   {
     "slug": "threads",
